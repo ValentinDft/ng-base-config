@@ -14,6 +14,8 @@ const eslint = require('@eslint/js');
 const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
 
+// Le prefix vaut `app` sur tous mes projets. Il reste parametrable pour un cas
+// particulier, mais ce n'est pas la norme.
 module.exports = function ngBaseConfig({ prefix = 'app', tsconfigRootDir = process.cwd() } = {}) {
   return tseslint.config(
     {
@@ -40,7 +42,8 @@ module.exports = function ngBaseConfig({ prefix = 'app', tsconfigRootDir = proce
           'error',
           { type: 'element', prefix, style: 'kebab-case' },
         ],
-        '@angular-eslint/prefer-on-push-component-change-detection': 'warn',
+        // Pas de regle sur OnPush : c'est le defaut depuis Angular v22, et la
+        // convention est de ne pas l'ecrire explicitement.
         '@typescript-eslint/no-unused-vars': [
           'warn',
           { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },

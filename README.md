@@ -27,7 +27,7 @@ angular-base-toolkit/
 Chaque projet Angular consommateur installe `@valentindft/ng-base-config` comme dépendance de dev et y pointe directement depuis `eslint.config.mjs`, `package.json`, `tsconfig.json` et `stylelint.config.cjs` :
 
 ```
-mongarage/                          nextframe/
+mon-garage/                         pixel-war/
 ├── eslint.config.mjs ──────────────────────────────────────┐
 ├── stylelint.config.cjs                                     │
 ├── lint-staged.config.cjs                                   │
@@ -54,9 +54,8 @@ Exporte une fonction `buildConfig({ prefix })` qui retourne une flat config ESLi
 
 | Règle | Niveau | Raison |
 |---|---|---|
-| `@angular-eslint/component-selector` | error | kebab-case avec le prefix du projet |
-| `@angular-eslint/directive-selector` | error | camelCase avec le prefix du projet |
-| `@angular-eslint/prefer-on-push-change-detection` | warn | cohérence avec l'archi signals/zoneless |
+| `@angular-eslint/component-selector` | error | kebab-case avec le prefix du projet (`app` par défaut) |
+| `@angular-eslint/directive-selector` | error | camelCase avec le prefix du projet (`app` par défaut) |
 | `@typescript-eslint/no-unused-vars` | warn | ignore les vars préfixées `_` |
 | `@typescript-eslint/no-explicit-any` | warn | décourage `any` sans l'interdire |
 | `@typescript-eslint/explicit-function-return-type` | off | trop verbeux avec l'inférence TS |
@@ -179,7 +178,7 @@ npm install -D @valentindft/ng-base-config \
 ```js
 import buildConfig from '@valentindft/ng-base-config/eslint';
 
-export default buildConfig({ prefix: 'ngf' }); // adapte le prefix à ton projet
+export default buildConfig({ prefix: 'app' }); // 'app' sur tous mes projets
 ```
 
 ### 3. Prettier — `package.json`

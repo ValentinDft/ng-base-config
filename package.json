@@ -1,6 +1,6 @@
 {
   "name": "@valentindft/ng-base-config",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "Config ESLint, Prettier, TypeScript, Stylelint et lint-staged partagee entre tous les projets Angular",
   "license": "MIT",
   "author": "Valentin Duffet",
