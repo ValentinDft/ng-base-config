@@ -1,6 +1,4 @@
-// @valentindft/ng-base-config/prettier
-//
-// Usage dans package.json d'un projet :
+// Prettier config. Wire it from a project's package.json:
 //   "prettier": "@valentindft/ng-base-config/prettier"
 
 'use strict';

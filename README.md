@@ -276,7 +276,7 @@ npm list @valentindft/ng-base-config
 3. Publier :
    ```bash
    git add -A && git commit -m "feat: ..."
-   git tag v1.2.0
+   git tag vX.Y.Z
    git push && git push --tags
    ```
    Le workflow GitHub Actions publie automatiquement sur npm via

@@ -1,7 +1,6 @@
-// @valentindft/ng-base-config/lint-staged
-//
-// Usage dans package.json d'un projet :
-//   "lint-staged": "@valentindft/ng-base-config/lint-staged"
+// lint-staged rules for the Husky pre-commit hook. Wire it from a project's
+// lint-staged.config.cjs:
+//   module.exports = require('@valentindft/ng-base-config/lint-staged');
 
 'use strict';
 

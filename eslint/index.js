@@ -1,12 +1,7 @@
-// @valentindft/ng-base-config/eslint
-//
-// Config ESLint commune à tous les projets Angular.
-// Le prefix des sélecteurs (component/directive) est le seul paramètre
-// qui varie d'un projet à l'autre, donc on l'expose en argument.
-//
-// Usage dans eslint.config.js d'un projet :
-//   const buildConfig = require('@valentindft/ng-base-config/eslint') ;
-//   module.exports = buildConfig({ prefix: 'ngf' });
+// ESLint config shared by every Angular project. Wire it from a project's
+// eslint.config.mjs:
+//   import buildConfig from '@valentindft/ng-base-config/eslint';
+//   export default buildConfig({ prefix: 'app' });
 
 'use strict';
 
@@ -14,8 +9,14 @@ const eslint = require('@eslint/js');
 const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
 
-// Le prefix vaut `app` sur tous mes projets. Il reste parametrable pour un cas
-// particulier, mais ce n'est pas la norme.
+/**
+ * Builds the flat config. Type-aware rules need a valid tsconfig.json in the
+ * consuming project, otherwise ESLint fails instead of warning.
+ *
+ * @param {{ prefix?: string, tsconfigRootDir?: string }} options Selector
+ *   prefix, `app` on every project, and the tsconfig lookup root.
+ * @returns {object[]} Flat config, ready to export.
+ */
 module.exports = function ngBaseConfig({ prefix = 'app', tsconfigRootDir = process.cwd() } = {}) {
   return tseslint.config(
     {
@@ -42,8 +43,8 @@ module.exports = function ngBaseConfig({ prefix = 'app', tsconfigRootDir = proce
           'error',
           { type: 'element', prefix, style: 'kebab-case' },
         ],
-        // Pas de regle sur OnPush : c'est le defaut depuis Angular v22, et la
-        // convention est de ne pas l'ecrire explicitement.
+        // No OnPush rule: it is the default since Angular v22, and the
+        // convention is to not write it explicitly.
         '@typescript-eslint/no-unused-vars': [
           'warn',
           { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
@@ -53,16 +54,13 @@ module.exports = function ngBaseConfig({ prefix = 'app', tsconfigRootDir = proce
         '@typescript-eslint/no-floating-promises': 'error',
         '@typescript-eslint/await-thenable': 'error',
         '@typescript-eslint/consistent-type-imports': ['warn', { prefer: 'type-imports' }],
-        'eqeqeq': ['error', 'always'],
+        eqeqeq: ['error', 'always'],
         'no-console': 'warn',
       },
     },
     {
       files: ['**/*.html'],
-      extends: [
-        ...angular.configs.templateRecommended,
-        ...angular.configs.templateAccessibility,
-      ],
+      extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
       rules: {},
     },
     {
